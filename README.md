@@ -1,4 +1,40 @@
-# vinext-starter
+# Site Sol Distribuidora
+
+Site de www.distribuidorasol.com.br. Hospedado na Davet (Apache + PHP) como
+site estático exportado deste projeto.
+
+## Trabalhar em outra máquina
+
+Requisitos: Node.js 22.13 ou mais novo, Git e, para publicar, o WinSCP.
+
+```bash
+git clone https://github.com/Marketing-Sol/Site-Principal-Sol-Distribuidora.git
+cd Site-Principal-Sol-Distribuidora
+npm install
+npm run dev
+```
+
+O código do site fica em `app/` (`app/site.tsx` tem as páginas, `app/globals.css`
+os estilos e `app/tracking.ts` o rastreamento do GTM/GA4). As imagens ficam em
+`public/`.
+
+## Publicar na Davet
+
+1. Gerar o build: `npm run build`
+2. Subir o servidor do build em outro terminal: `npx vinext start --port 4173`
+3. Exportar o site estático: `node scripts/export-davet.mjs` (cria `davet-out/`
+   com as páginas, o `.htaccess`, os payloads `_rsc/` e `api/contato.php`)
+4. Conferir antes de subir: `node scripts/serve-davet-local.mjs davet-out 8090`
+   e abrir http://localhost:8090 (o formulário não envia leads nessa prévia)
+5. No WinSCP (FTP, `ftp.distribuidorasol.com.br`, porta 21), enviar todo o
+   conteúdo de `davet-out/` para a raiz do site, substituindo os arquivos.
+
+O ID do GTM (GTM-K4ZPB6FJ) está em `app/layout.tsx`. O container do GTM é gerado
+por `scripts/gtm-container-ga4.mjs`.
+
+---
+
+## Base técnica (vinext)
 
 A clean full-stack starter running on
 [vinext](https://github.com/cloudflare/vinext), with optional Cloudflare D1 and
