@@ -604,17 +604,17 @@ footer{background:#10143f;color:#fff;padding:70px max(6vw,24px) 25px}.footer-top
 .visually-hidden{position:absolute!important;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 /* Collective vacation notice (home page) */
 .vacation-notice-backdrop{position:fixed;inset:0;z-index:80;display:flex;align-items:center;justify-content:center;padding:22px;background:rgba(10,14,48,.55);animation:vacation-fade .25s ease}
-.vacation-notice{position:relative;width:min(440px,100%);padding:34px 30px 30px;border-radius:16px;background:var(--blue);color:#fff;text-align:center;box-shadow:0 28px 70px rgba(10,14,48,.45);border-top:6px solid var(--yellow);animation:vacation-pop .3s ease}
+.vacation-notice{position:relative;width:min(440px,100%);padding:34px 30px 30px;border-radius:16px;background:#fff;color:var(--ink);text-align:center;box-shadow:0 28px 70px rgba(10,14,48,.45);border-top:6px solid var(--yellow);animation:vacation-pop .3s ease}
 .vacation-notice img{display:block;width:150px;height:auto;margin:0 auto 18px}
-.vacation-notice h2{margin:0 0 12px;font-size:clamp(30px,7vw,38px);font-weight:900;font-style:italic;letter-spacing:-.03em;line-height:1.02;color:#fff}
-.vacation-notice p{margin:0 0 10px;font-size:16px;line-height:1.5;color:#e6e8ff}
-.vacation-notice strong{color:#fff;font-weight:800}
-.vacation-notice .vacation-notice-return{margin:16px 0 22px;font-size:18px;color:#fff}
-.vacation-notice .vacation-notice-return strong{color:var(--yellow)}
+.vacation-notice h2{margin:0 0 12px;font-size:clamp(30px,7vw,38px);font-weight:900;font-style:italic;letter-spacing:-.03em;line-height:1.02;color:var(--blue)}
+.vacation-notice p{margin:0 0 10px;font-size:16px;line-height:1.5;color:var(--ink)}
+.vacation-notice strong{color:var(--ink);font-weight:800}
+.vacation-notice .vacation-notice-return{margin:16px 0 22px;font-size:18px;color:var(--ink)}
+.vacation-notice .vacation-notice-return strong{color:var(--blue)}
 .vacation-notice .button{min-width:160px;justify-content:center}
-.vacation-notice-close{position:absolute;top:10px;right:12px;width:38px;height:38px;border:0;border-radius:50%;background:rgba(255,255,255,.14);color:#fff;font-size:24px;line-height:1;cursor:pointer}
-.vacation-notice-close:hover{background:rgba(255,255,255,.26)}
-.vacation-notice-close:focus-visible{outline:2px solid var(--yellow);outline-offset:2px}
+.vacation-notice-close{position:absolute;top:10px;right:12px;width:38px;height:38px;border:0;border-radius:50%;background:var(--off);color:var(--ink);font-size:24px;line-height:1;cursor:pointer}
+.vacation-notice-close:hover{background:var(--line)}
+.vacation-notice-close:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
 @keyframes vacation-fade{from{opacity:0}to{opacity:1}}
 @keyframes vacation-pop{from{opacity:0;transform:translateY(12px) scale(.97)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.vacation-notice-backdrop,.vacation-notice{animation:none}}

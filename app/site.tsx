@@ -458,7 +458,7 @@ function VacationNotice() {
   return <div className="vacation-notice-backdrop" onClick={(event) => { if (event.target === event.currentTarget) close(); }}>
     <section className="vacation-notice" role="dialog" aria-modal="true" aria-labelledby="vacation-notice-title">
       <button ref={closeRef} type="button" className="vacation-notice-close" aria-label="Fechar aviso de férias" onClick={close}>×</button>
-      <img src="/sol-logo-white-crop.webp" alt="Sol Distribuidora" width={787} height={184} />
+      <img src="/sol-logo-blue-crop.webp" alt="Sol Distribuidora" width={911} height={214} />
       <h2 id="vacation-notice-title">Aviso de férias!</h2>
       <p>Estaremos em férias coletivas de <strong>23/12/2026 a 03/01/2027</strong>.</p>
       <p className="vacation-notice-return">Retornaremos dia <strong>04/01</strong> com energia recarregada!</p>
