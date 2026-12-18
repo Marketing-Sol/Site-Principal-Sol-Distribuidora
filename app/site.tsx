@@ -424,8 +424,52 @@ function HomeLayers() {
   </section>;
 }
 
+// Collective vacation notice on the home page. It stops showing by itself when
+// the team is back (04/01/2027, Brasília time), and once closed it stays closed
+// in that browser. Rendered only after load, so the static HTML never carries it.
+const VACATION_NOTICE_KEY = "sol-aviso-ferias-2026";
+const VACATION_NOTICE_UNTIL = Date.parse("2027-01-04T00:00:00-03:00");
+
+function VacationNotice() {
+  const [open, setOpen] = useState(false);
+  const closeRef = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    if (Date.now() >= VACATION_NOTICE_UNTIL) return;
+    let seen = false;
+    try { seen = window.localStorage.getItem(VACATION_NOTICE_KEY) === "fechado"; } catch {}
+    if (!seen) setOpen(true);
+  }, []);
+
+  useEffect(() => {
+    if (!open) return;
+    closeRef.current?.focus();
+    const onKey = (event: KeyboardEvent) => { if (event.key === "Escape") close(); };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [open]);
+
+  function close() {
+    setOpen(false);
+    try { window.localStorage.setItem(VACATION_NOTICE_KEY, "fechado"); } catch {}
+  }
+
+  if (!open) return null;
+  return <div className="vacation-notice-backdrop" onClick={(event) => { if (event.target === event.currentTarget) close(); }}>
+    <section className="vacation-notice" role="dialog" aria-modal="true" aria-labelledby="vacation-notice-title">
+      <button ref={closeRef} type="button" className="vacation-notice-close" aria-label="Fechar aviso de férias" onClick={close}>×</button>
+      <img src="/sol-logo-white-crop.webp" alt="Sol Distribuidora" width={787} height={184} />
+      <h2 id="vacation-notice-title">Aviso de férias!</h2>
+      <p>Estaremos em férias coletivas de <strong>23/12/2026 a 03/01/2027</strong>.</p>
+      <p className="vacation-notice-return">Retornaremos dia <strong>04/01</strong> com energia recarregada!</p>
+      <button type="button" className="button yellow" onClick={close}>Entendi</button>
+    </section>
+  </div>;
+}
+
 function Home() {
   return <Shell>
+    <VacationNotice />
     <div className="home-page">
       <section className="hero">
         <div className="hero-copy">
